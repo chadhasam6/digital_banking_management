@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MyBank Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="top-left">
+        <img src="logo.png" class="logo small">
+        <h1>MyBank – Digital Banking</h1>
+    </div>
+    <div class="top-right">
+        <button class="secondary" onclick="downloadStatement()">Download Statement</button>
+        <button class="danger" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<section class="cards">
+
+<div class="card">
+    <h3>Account Details</h3>
+    <label>Select Account</label>
+    <select id="accountSelect" onchange="switchAccount()"></select>
+
+    <p><b>Account Name:</b> <span id="accountLabel"></span></p>
+    <p><b>Bank:</b> <span id="bankName"></span></p>
+    <p><b>Account No:</b> <span id="accNo"></span></p>
+</div>
+
+<div class="card balance-card">
+    <h3>Available Balance</h3>
+    <p>₹ <span id="balance">0</span></p>
+</div>
+
+</section>
+
+<section class="cards">
+
+<div class="card">
+    <h3>Deposit / Withdraw</h3>
+    <input type="number" id="amount" placeholder="Amount">
+    <button onclick="deposit()">Deposit</button>
+    <button class="danger" onclick="withdraw()">Withdraw</button>
+</div>
+
+<div class="card">
+    <h3>NEFT / RTGS</h3>
+    <input type="number" id="transferAmt" placeholder="Amount">
+    <button onclick="neft()">NEFT</button>
+    <button onclick="rtgs()">RTGS</button>
+</div>
+
+<div class="card">
+    <h3>Pay to Another Account</h3>
+    <input type="text" id="payName" placeholder="Receiver Name">
+    <input type="text" id="payAcc" placeholder="Receiver Account No">
+    <input type="number" id="payAmt" placeholder="Amount">
+    <button onclick="payExternal()">Pay</button>
+</div>
+
+<div class="card">
+    <h3>Internal Transfer</h3>
+    <label>From</label>
+    <select id="fromAccount"></select>
+    <label>To</label>
+    <select id="toAccount"></select>
+    <input type="number" id="internalAmt" placeholder="Amount">
+    <button onclick="internalTransfer()">Transfer</button>
+</div>
+
+</section>
+
+<section class="history-section">
+    <h2>Transaction History</h2>
+    <ul id="history"></ul>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

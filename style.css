@@ -1,0 +1,64 @@
+* { box-sizing:border-box; font-family:"Segoe UI",Arial; }
+
+body { margin:0; background:#f1f5f9; color:#0f172a; }
+
+/* LOGIN */
+.login-body{
+    height:100vh; display:flex; justify-content:center; align-items:center;
+    background:linear-gradient(135deg,#1e3a8a,#2563eb);
+}
+.login-box{
+    background:white; padding:35px; width:330px;
+    border-radius:14px; text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+.logo{width:80px;margin-bottom:10px;}
+.logo.small{width:40px;margin-right:10px;}
+.subtitle{color:#64748b;margin-bottom:15px;}
+
+input,select{
+    width:100%; padding:10px; margin-bottom:10px;
+    border-radius:6px; border:1px solid #c7d2fe;
+}
+button{
+    padding:8px 14px; border:none; border-radius:6px;
+    background:#2563eb; color:white; cursor:pointer;
+}
+button.danger{background:#dc2626;}
+button.secondary{background:#475569;}
+
+/* DASHBOARD */
+.topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    background:#1e3a8a; color:white; padding:15px;
+}
+.top-left{display:flex; align-items:center;}
+.top-right button{margin-left:8px;}
+
+.cards{
+    display:flex; gap:20px; padding:20px;
+    flex-wrap:wrap; justify-content:center;
+}
+.card{
+    background:white; padding:20px; width:320px;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,.1);
+}
+.card h3{color:#1e3a8a;margin-top:0;}
+.balance-card p{
+    font-size:32px;color:#16a34a;font-weight:bold;
+}
+
+.history-section{padding:20px;}
+#history{list-style:none;padding:0;}
+#history li{
+    background:white;padding:12px;margin-bottom:10px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .card{width:100%;}
+    .topbar{flex-direction:column;gap:10px;}
+}
